@@ -1,6 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaHeart } from "react-icons/fa";
-import { Mail, MapPin, Phone, Clock, Globe } from "lucide-react";
+import {
+  Mail,
+  MapPin,
+  Phone,
+  Clock,
+  Globe,
+  Home,
+  Info,
+  Briefcase,
+  Image,
+  Star,
+} from "lucide-react";
+import logo from "@/assets/vn-logo.png";
 import { SERVICES, SITE } from "@/lib/site";
 
 export default function Footer() {
@@ -8,12 +20,17 @@ export default function Footer() {
     <footer className="bg-black border-t border-gold/25 pt-20 pb-8">
       <div className="container-x grid gap-12 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="font-display text-3xl text-gold-gradient font-bold tracking-wider">
-            VN EVENTS
-          </div>
-          <div className="text-xs tracking-[0.35em] text-white/55 mt-1">
-            &amp; PRODUCTIONS
-          </div>
+          <Link to="/" className="flex items-center gap-3 mb-6">
+            <img src={logo} alt="VN Events" className="h-10 w-auto" />
+            <div className="leading-tight">
+              <div className="font-display text-base text-gold-gradient font-semibold tracking-wider">
+                VN EVENTS
+              </div>
+              <div className="text-[10px] tracking-[0.3em] text-white/70">
+                &amp; PRODUCTIONS
+              </div>
+            </div>
+          </Link>
           <p className="mt-5 text-sm text-white/65 leading-relaxed">
             Crafting timeless celebrations across India. Specialists in luxury weddings,
             destination events, and large-scale productions.
@@ -50,21 +67,43 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="text-sm uppercase tracking-[0.25em] text-gold mb-5">Quick Links</h4>
+          <h4 className="text-sm uppercase tracking-[0.25em] text-gold mb-5 flex items-center gap-2">
+            <Briefcase className="h-4 w-4" />
+            Quick Links
+          </h4>
           <ul className="space-y-3 text-sm text-white/70">
-            <li><Link to="/" className="hover:text-gold transition">Home</Link></li>
-            <li><Link to="/about" className="hover:text-gold transition">About</Link></li>
-            <li><Link to="/services" className="hover:text-gold transition">Services</Link></li>
-            <li><Link to="/gallery" className="hover:text-gold transition">Gallery</Link></li>
-            <li><Link to="/contact" className="hover:text-gold transition">Contact</Link></li>
+            <li className="flex items-center gap-2">
+              <Home className="h-4 w-4 text-gold shrink-0" />
+              <Link to="/" className="hover:text-gold transition">Home</Link>
+            </li>
+            <li className="flex items-center gap-2">
+              <Info className="h-4 w-4 text-gold shrink-0" />
+              <Link to="/about" className="hover:text-gold transition">About</Link>
+            </li>
+            <li className="flex items-center gap-2">
+              <Briefcase className="h-4 w-4 text-gold shrink-0" />
+              <Link to="/services" className="hover:text-gold transition">Services</Link>
+            </li>
+            <li className="flex items-center gap-2">
+              <Image className="h-4 w-4 text-gold shrink-0" />
+              <Link to="/gallery" className="hover:text-gold transition">Gallery</Link>
+            </li>
+            <li className="flex items-center gap-2">
+              <Mail className="h-4 w-4 text-gold shrink-0" />
+              <Link to="/contact" className="hover:text-gold transition">Contact</Link>
+            </li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-sm uppercase tracking-[0.25em] text-gold mb-5">Services</h4>
+          <h4 className="text-sm uppercase tracking-[0.25em] text-gold mb-5 flex items-center gap-2">
+            <Star className="h-4 w-4" />
+            Services
+          </h4>
           <ul className="space-y-3 text-sm text-white/70">
             {SERVICES.map((s) => (
-              <li key={s.slug}>
+              <li key={s.slug} className="flex items-center gap-2">
+                <Briefcase className="h-4 w-4 text-gold shrink-0" />
                 <Link
                   to="/services/$slug"
                   params={{ slug: s.slug }}
@@ -114,12 +153,12 @@ export default function Footer() {
 
       <div className="container-x mt-14">
         <div className="gold-divider" />
-        <div className="flex flex-col md:flex-row items-center justify-between gap-3 py-6 text-xs text-white/55">
+        <div className="flex flex-col items-center justify-center gap-3 py-6 text-xs text-white/55">
           <p>© {new Date().getFullYear()} VN EVENTS. All rights reserved.</p>
           <p className="flex items-center gap-1.5">
             Made with <FaHeart className="h-3 w-3 text-gold" /> by{" "}
             <a
-              href="https://staffarc.com"
+              href="https://staffarc.in"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gold hover:underline font-semibold"

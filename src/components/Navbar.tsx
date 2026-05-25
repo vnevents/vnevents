@@ -1,16 +1,25 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X, ChevronDown } from "lucide-react";
+import {
+  Menu,
+  X,
+  ChevronDown,
+  Home,
+  Info,
+  Briefcase,
+  Image,
+  Mail,
+} from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import logo from "@/assets/vn-logo.png";
 import { SERVICES, waLink } from "@/lib/site";
 
 const NAV = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/services", label: "Services", hasDropdown: true },
-  { to: "/gallery", label: "Gallery" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", label: "Home", icon: Home },
+  { to: "/about", label: "About", icon: Info },
+  { to: "/services", label: "Services", icon: Briefcase, hasDropdown: true },
+  { to: "/gallery", label: "Gallery", icon: Image },
+  { to: "/contact", label: "Contact", icon: Mail },
 ];
 
 export default function Navbar() {
@@ -51,8 +60,9 @@ export default function Navbar() {
         </Link>
 
         <nav className="hidden lg:flex items-center gap-8">
-          {NAV.map((item) =>
-            item.hasDropdown ? (
+          {NAV.map((item) => {
+            const Icon = item.icon;
+            return item.hasDropdown ? (
               <div
                 key={item.to}
                 className="relative"
@@ -61,9 +71,10 @@ export default function Navbar() {
               >
                 <Link
                   to={item.to}
-                  className="flex items-center gap-1 text-sm uppercase tracking-[0.18em] text-white/85 hover:text-gold transition"
+                  className="flex items-center gap-1.5 text-sm uppercase tracking-[0.18em] text-white/85 hover:text-gold transition"
                   activeProps={{ className: "text-gold" }}
                 >
+                  <Icon className="h-4 w-4" />
                   {item.label} <ChevronDown className="h-3.5 w-3.5" />
                 </Link>
                 <AnimatePresence>
@@ -78,8 +89,9 @@ export default function Navbar() {
                       <div className="w-72 glass-dark border border-gold/25 rounded-lg p-2 shadow-2xl">
                         <Link
                           to="/services"
-                          className="block px-4 py-2 text-sm text-white/90 hover:bg-gold/10 hover:text-gold rounded-md transition"
+                          className="block px-4 py-2 text-sm text-white/90 hover:bg-gold/10 hover:text-gold rounded-md transition flex items-center gap-2"
                         >
+                          <Briefcase className="h-4 w-4" />
                           All Services
                         </Link>
                         <div className="gold-divider my-1" />
@@ -88,8 +100,9 @@ export default function Navbar() {
                             key={s.slug}
                             to="/services/$slug"
                             params={{ slug: s.slug }}
-                            className="block px-4 py-2 text-sm text-white/85 hover:bg-gold/10 hover:text-gold rounded-md transition"
+                            className="block px-4 py-2 text-sm text-white/85 hover:bg-gold/10 hover:text-gold rounded-md transition flex items-center gap-2"
                           >
+                            <Briefcase className="h-4 w-4" />
                             {s.title}
                           </Link>
                         ))}
@@ -102,13 +115,14 @@ export default function Navbar() {
               <Link
                 key={item.to}
                 to={item.to}
-                className="text-sm uppercase tracking-[0.18em] text-white/85 hover:text-gold transition"
+                className="flex items-center gap-1.5 text-sm uppercase tracking-[0.18em] text-white/85 hover:text-gold transition"
                 activeProps={{ className: "text-gold" }}
               >
+                <Icon className="h-4 w-4" />
                 {item.label}
               </Link>
-            ),
-          )}
+            );
+          })}
         </nav>
 
         <a
@@ -139,25 +153,30 @@ export default function Navbar() {
             className="lg:hidden overflow-hidden border-t border-gold/20"
           >
             <div className="container-x py-4 flex flex-col gap-1">
-              {NAV.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="px-3 py-3 text-sm uppercase tracking-[0.18em] text-white/85 hover:text-gold border-b border-gold/10"
-                  activeProps={{ className: "text-gold" }}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {NAV.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className="px-3 py-3 text-sm uppercase tracking-[0.18em] text-white/85 hover:text-gold border-b border-gold/10 flex items-center gap-2"
+                    activeProps={{ className: "text-gold" }}
+                  >
+                    <Icon className="h-4 w-4" />
+                    {item.label}
+                  </Link>
+                );
+              })}
               <div className="pl-3 pt-2 pb-3 grid grid-cols-2 gap-1">
                 {SERVICES.map((s) => (
                   <Link
                     key={s.slug}
                     to="/services/$slug"
                     params={{ slug: s.slug }}
-                    className="text-xs text-white/65 hover:text-gold py-1"
+                    className="text-xs text-white/65 hover:text-gold py-1 flex items-center gap-1"
                   >
-                    › {s.title}
+                    <Briefcase className="h-3 w-3" />
+                    {s.title}
                   </Link>
                 ))}
               </div>

@@ -4,6 +4,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { SERVICES, waLink } from "@/lib/site";
+import { GALLERY } from "@/lib/gallery";
 import svcEvents from "@/assets/svc-events.jpg";
 import svcDecor from "@/assets/svc-decor.jpg";
 import svcEntertainment from "@/assets/svc-entertainment.jpg";
@@ -75,9 +76,7 @@ function ServiceDetail() {
               <span className="text-gold-gradient">{service.title}</span>, done beautifully.
             </h2>
             <p className="mt-6 text-white/75 leading-relaxed">
-              At VN Events &amp; Productions, our {service.title.toLowerCase()} service is a
-              perfect blend of craftsmanship, design and operational excellence. We work as a
-              single integrated team — so every detail flows seamlessly into the next.
+              {service.description || `At VN Events & Productions, our ${service.title.toLowerCase()} service is a perfect blend of craftsmanship, design and operational excellence. We work as a single integrated team — so every detail flows seamlessly into the next.`}
             </p>
             <p className="mt-4 text-white/75 leading-relaxed">
               Whether you're hosting an intimate ceremony for fifty or a grand celebration for
@@ -113,6 +112,49 @@ function ServiceDetail() {
           </Reveal>
         </div>
       </section>
+
+      {service.slug === "production-materials-rentals" && (
+        <section className="section-pad">
+          <div className="container-x">
+            <Reveal className="text-center mb-12">
+              <div className="flex items-center gap-3 justify-center mb-4">
+                <span className="h-px w-10 bg-gold/60" />
+                <span className="text-[11px] tracking-[0.4em] uppercase text-gold">Gallery</span>
+                <span className="h-px w-10 bg-gold/60" />
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl font-semibold text-gold-gradient">
+                Reference Installations
+              </h2>
+              <p className="mt-4 text-white/70 max-w-2xl mx-auto">
+                Explore our curated collection of luxury rentals, sofas, furniture arrangements, and production materials in action across our events.
+              </p>
+            </Reveal>
+            <div className="columns-2 md:columns-3 lg:columns-4 gap-4 [column-fill:_balance]">
+              {GALLERY.slice(0, 12).map((g, i) => (
+                <Reveal key={i} delay={Math.min(i * 0.05, 0.3)}>
+                  <div className="group relative mb-4 block w-full overflow-hidden break-inside-avoid rounded-sm">
+                    <img
+                      src={g.src}
+                      alt={g.alt}
+                      loading="lazy"
+                      className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition" />
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <div className="text-center mt-12">
+              <Link
+                to="/gallery"
+                className="inline-flex items-center gap-2 px-7 py-3.5 text-xs uppercase tracking-[0.25em] font-semibold border border-gold text-gold hover:bg-gold hover:text-black rounded-sm transition"
+              >
+                View Full Gallery <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section-pad bg-gradient-to-b from-background to-[#0a0a0a]">
         <div className="container-x">
