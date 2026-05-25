@@ -86,7 +86,7 @@ function ServiceDetail() {
 
             <h3 className="mt-10 font-display text-2xl text-white">What's included</h3>
             <ul className="mt-5 grid sm:grid-cols-2 gap-3">
-              {service.features.map((f) => (
+              {service.features.map((f: string) => (
                 <li key={f} className="flex gap-3 text-white/80">
                   <Check className="h-5 w-5 text-gold shrink-0 mt-0.5" />
                   <span>{f}</span>
