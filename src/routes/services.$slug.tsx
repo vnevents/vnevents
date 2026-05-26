@@ -1,4 +1,5 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useParams, Link, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import PageHero from "@/components/PageHero";
@@ -21,40 +22,31 @@ const IMG_MAP: Record<string, string> = {
   "production-materials-rentals": svcRentals,
 };
 
-export const Route = createFileRoute("/services/$slug")({
-  loader: ({ params }) => {
-    const service = SERVICES.find((s) => s.slug === params.slug);
-    if (!service) throw notFound();
-    return { service };
-  },
-  head: ({ loaderData }) => {
-    const s = loaderData?.service;
-    if (!s) return {};
-    return {
-      meta: [
-        { title: `${s.title} — VN Events & Productions` },
-        { name: "description", content: s.short },
-        { property: "og:title", content: `${s.title} — VN Events` },
-        { property: "og:description", content: s.short },
-      ],
-      links: [{ rel: "canonical", href: `/services/${s.slug}` }],
-    };
-  },
-  notFoundComponent: () => (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="text-center">
-        <h1 className="font-display text-4xl text-gold-gradient">Service not found</h1>
-        <Link to="/services" className="mt-6 inline-block text-gold hover:underline">
-          View all services
-        </Link>
+export default function ServiceDetail() {
+  const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
+  
+  const service = SERVICES.find((s) => s.slug === slug);
+  
+  useEffect(() => {
+    if (service) {
+      document.title = `${service.title} — VN Events & Productions`;
+      document.querySelector('meta[name="description"]')?.setAttribute("content", service.short);
+    }
+  }, [service]);
+  
+  if (!service) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="font-display text-4xl text-gold-gradient">Service not found</h1>
+          <Link to="/services" className="mt-6 inline-block text-gold hover:underline">
+            View all services
+          </Link>
+        </div>
       </div>
-    </div>
-  ),
-  component: ServiceDetail,
-});
-
-function ServiceDetail() {
-  const { service } = Route.useLoaderData();
+    );
+  }
   const image = IMG_MAP[service.slug];
   const otherServices = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
 
@@ -172,8 +164,7 @@ function ServiceDetail() {
             {otherServices.map((s, i) => (
               <Reveal key={s.slug} delay={i * 0.1}>
                 <Link
-                  to="/services/$slug"
-                  params={{ slug: s.slug }}
+                  to={`/services/${s.slug}`}
                   className="group block relative h-[340px] overflow-hidden rounded-sm border border-gold/20"
                 >
                   <img

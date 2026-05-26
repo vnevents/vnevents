@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
+import { useEffect } from "react";
 import { Clock, Award, Globe2, Sparkles, Heart, Users } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import PageHero from "@/components/PageHero";
@@ -8,23 +9,6 @@ import about from "@/assets/about.jpg";
 import destination from "@/assets/destination.jpg";
 import svcDecor from "@/assets/svc-decor.jpg";
 import { waLink } from "@/lib/site";
-
-export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — VN Events & Productions" },
-      {
-        name: "description",
-        content:
-          "Learn about VN Events & Productions — Visakhapatnam's leading luxury event & destination wedding planning company, available 24/7.",
-      },
-      { property: "og:title", content: "About VN Events & Productions" },
-      { property: "og:description", content: "Our story, philosophy and why we exist." },
-    ],
-    links: [{ rel: "canonical", href: "/about" }],
-  }),
-  component: AboutPage,
-});
 
 const WHY = [
   { icon: Clock, t: "Available 24/7", d: "Round-the-clock support every day of the year. Your event, our priority." },
@@ -36,6 +20,10 @@ const WHY = [
 ];
 
 function AboutPage() {
+  useEffect(() => {
+    document.title = "About — VN Events & Productions";
+    document.querySelector('meta[name="description"]')?.setAttribute("content", "Learn about VN Events & Productions — Visakhapatnam's leading luxury event & destination wedding planning company, available 24/7.");
+  }, []);
   return (
     <>
       <PageHero
@@ -166,3 +154,5 @@ function AboutPage() {
     </>
   );
 }
+
+export default AboutPage;

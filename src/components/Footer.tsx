@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaHeart } from "react-icons/fa";
 import {
   Mail,

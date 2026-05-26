@@ -1,5 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FaWhatsapp, FaFacebookF, FaInstagram } from "react-icons/fa";
 import { Mail, MapPin, Phone, Clock, Globe } from "lucide-react";
 import PageHero from "@/components/PageHero";
@@ -7,24 +6,11 @@ import Reveal from "@/components/Reveal";
 import { SERVICES, SITE, waLink } from "@/lib/site";
 import about from "@/assets/about.jpg";
 
-export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — VN Events & Productions" },
-      {
-        name: "description",
-        content:
-          "Get in touch with VN Events & Productions. Call, email or message us on WhatsApp — available 24/7 in Visakhapatnam.",
-      },
-      { property: "og:title", content: "Contact VN Events & Productions" },
-      { property: "og:description", content: "Speak with our event consultants 24/7." },
-    ],
-    links: [{ rel: "canonical", href: "/contact" }],
-  }),
-  component: ContactPage,
-});
-
-function ContactPage() {
+export default function ContactPage() {
+  useEffect(() => {
+    document.title = "Contact — VN Events & Productions";
+    document.querySelector('meta[name="description"]')?.setAttribute("content", "Get in touch with VN Events & Productions. Call, email or message us on WhatsApp — available 24/7 in Visakhapatnam.");
+  }, []);
   const [form, setForm] = useState({
     name: "",
     email: "",

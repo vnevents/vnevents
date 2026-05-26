@@ -1,5 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
@@ -7,23 +6,11 @@ import Reveal from "@/components/Reveal";
 import { GALLERY } from "@/lib/gallery";
 import svcDecor from "@/assets/svc-decor.jpg";
 
-export const Route = createFileRoute("/gallery")({
-  head: () => ({
-    meta: [
-      { title: "Gallery — VN Events & Productions" },
-      {
-        name: "description",
-        content: "A curated gallery of luxury weddings and events by VN Events & Productions.",
-      },
-      { property: "og:title", content: "Gallery — VN Events & Productions" },
-      { property: "og:description", content: "Moments from our weddings and events." },
-    ],
-    links: [{ rel: "canonical", href: "/gallery" }],
-  }),
-  component: GalleryPage,
-});
-
-function GalleryPage() {
+export default function GalleryPage() {
+  useEffect(() => {
+    document.title = "Gallery — VN Events & Productions";
+    document.querySelector('meta[name="description"]')?.setAttribute("content", "A curated gallery of luxury weddings and events by VN Events & Productions.");
+  }, []);
   const [active, setActive] = useState<number | null>(null);
 
   const close = () => setActive(null);

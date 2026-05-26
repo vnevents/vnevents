@@ -1,10 +1,10 @@
 import { useEffect } from "react";
-import { useRouterState } from "@tanstack/react-router";
+import { useLocation } from "react-router-dom";
 
 export default function ScrollToTop() {
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const location = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [pathname]);
+  }, [location.pathname]);
   return null;
 }

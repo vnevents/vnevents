@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
+import { useEffect } from "react";
 import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
@@ -12,24 +13,11 @@ import svcRentals from "@/assets/svc-rentals.jpg";
 
 const IMGS = [svcEvents, svcDecor, svcEntertainment, svcPhoto, svcLogistics, svcRentals];
 
-export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Services — VN Events & Productions" },
-      {
-        name: "description",
-        content:
-          "Explore VN Events & Productions services: event management, decor, entertainment, photography, logistics, and production rentals.",
-      },
-      { property: "og:title", content: "Our Services — VN Events & Productions" },
-      { property: "og:description", content: "Six pillars of luxury event expertise." },
-    ],
-    links: [{ rel: "canonical", href: "/services" }],
-  }),
-  component: ServicesPage,
-});
-
 function ServicesPage() {
+  useEffect(() => {
+    document.title = "Services — VN Events & Productions";
+    document.querySelector('meta[name="description"]')?.setAttribute("content", "Explore VN Events & Productions services: event management, decor, entertainment, photography, logistics, and production rentals.");
+  }, []);
   return (
     <>
       <PageHero
@@ -73,3 +61,5 @@ function ServicesPage() {
     </>
   );
 }
+
+export default ServicesPage;

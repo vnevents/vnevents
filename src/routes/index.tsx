@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 import { ArrowRight, Calendar, Sparkles, Camera, Music, Truck, Package, Star, Quote } from "lucide-react";
@@ -15,23 +16,6 @@ import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 import { SERVICES, SITE, waLink } from "@/lib/site";
 import { GALLERY } from "@/lib/gallery";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "VN Events & Productions — Luxury Weddings & Events, Visakhapatnam" },
-      {
-        name: "description",
-        content:
-          "VN Events & Productions crafts unforgettable destination weddings, decor, entertainment & full-scale event productions across India. Available 24/7.",
-      },
-      { property: "og:title", content: "VN Events & Productions" },
-      { property: "og:description", content: "Crafting timeless celebrations across India." },
-    ],
-    links: [{ rel: "canonical", href: "/" }],
-  }),
-  component: Index,
-});
 
 const ICONS = [Calendar, Sparkles, Music, Camera, Truck, Package];
 const SVC_IMGS = [svcEvents, svcDecor, svcEntertainment, svcPhoto, svcLogistics, svcRentals];
@@ -58,6 +42,11 @@ const TESTIMONIALS = [
 ];
 
 function Index() {
+  useEffect(() => {
+    document.title = "VN Events & Productions — Luxury Weddings & Events, Visakhapatnam";
+    document.querySelector('meta[name="description"]')?.setAttribute("content", "VN Events & Productions crafts unforgettable destination weddings, decor, entertainment & full-scale event productions across India. Available 24/7.");
+  }, []);
+
   return (
     <>
       {/* HERO */}
@@ -370,3 +359,5 @@ function Index() {
     </>
   );
 }
+
+export default Index;

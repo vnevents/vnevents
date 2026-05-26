@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useLocation } from "react-router-dom";
 import {
   Menu,
   X,
@@ -17,7 +17,7 @@ import { SERVICES, waLink } from "@/lib/site";
 const NAV = [
   { to: "/", label: "Home", icon: Home },
   { to: "/about", label: "About", icon: Info },
-  { to: "/services", label: "Services", icon: Briefcase, hasDropdown: true },
+  { to: "/services", label: "Services", icon: Briefcase },
   { to: "/gallery", label: "Gallery", icon: Image },
   { to: "/contact", label: "Contact", icon: Mail },
 ];
@@ -26,7 +26,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [svcOpen, setSvcOpen] = useState(false);
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const location = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -38,7 +38,7 @@ export default function Navbar() {
   useEffect(() => {
     setOpen(false);
     setSvcOpen(false);
-  }, [pathname]);
+  }, [location.pathname]);
 
   return (
     <header
@@ -62,7 +62,8 @@ export default function Navbar() {
         <nav className="hidden lg:flex items-center gap-8">
           {NAV.map((item) => {
             const Icon = item.icon;
-            return item.hasDropdown ? (
+            const isServices = item.to === "/services";
+            return isServices ? (
               <div
                 key={item.to}
                 className="relative"
@@ -72,7 +73,6 @@ export default function Navbar() {
                 <Link
                   to={item.to}
                   className="flex items-center gap-1.5 text-sm uppercase tracking-[0.18em] text-white/85 hover:text-gold transition"
-                  activeProps={{ className: "text-gold" }}
                 >
                   <Icon className="h-4 w-4" />
                   {item.label} <ChevronDown className="h-3.5 w-3.5" />
@@ -98,8 +98,7 @@ export default function Navbar() {
                         {SERVICES.map((s) => (
                           <Link
                             key={s.slug}
-                            to="/services/$slug"
-                            params={{ slug: s.slug }}
+                            to={`/services/${s.slug}`}
                             className="block px-4 py-2 text-sm text-white/85 hover:bg-gold/10 hover:text-gold rounded-md transition flex items-center gap-2"
                           >
                             <Briefcase className="h-4 w-4" />
@@ -116,7 +115,6 @@ export default function Navbar() {
                 key={item.to}
                 to={item.to}
                 className="flex items-center gap-1.5 text-sm uppercase tracking-[0.18em] text-white/85 hover:text-gold transition"
-                activeProps={{ className: "text-gold" }}
               >
                 <Icon className="h-4 w-4" />
                 {item.label}
@@ -160,7 +158,6 @@ export default function Navbar() {
                     key={item.to}
                     to={item.to}
                     className="px-3 py-3 text-sm uppercase tracking-[0.18em] text-white/85 hover:text-gold border-b border-gold/10 flex items-center gap-2"
-                    activeProps={{ className: "text-gold" }}
                   >
                     <Icon className="h-4 w-4" />
                     {item.label}
@@ -171,8 +168,7 @@ export default function Navbar() {
                 {SERVICES.map((s) => (
                   <Link
                     key={s.slug}
-                    to="/services/$slug"
-                    params={{ slug: s.slug }}
+                    to={`/services/${s.slug}`}
                     className="text-xs text-white/65 hover:text-gold py-1 flex items-center gap-1"
                   >
                     <Briefcase className="h-3 w-3" />
